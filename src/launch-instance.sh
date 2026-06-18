@@ -31,6 +31,14 @@ if [ -n "${ENABLE_DEV:-}" ]; then
   ARGS="${ARGS} --dev"
 fi
 
+if [ -n "${LOAD_COGS:-}" ]; then
+  ARGS="${ARGS} --load-cogs ${LOAD_COGS}"
+fi
+
+if [ -n "${UNLOAD_COGS:-}" ]; then
+  ARGS="${ARGS} --unload-cogs ${UNLOAD_COGS}"
+fi
+
 if [ -n "${RPC_PORT:-}" ]; then
   ARGS="${ARGS} --rpc-port ${RPC_PORT:-6133}"
 fi

@@ -13,14 +13,14 @@ if [ "$STORAGE" = "postgres" ]; then
   fi
 
   STORAGE_TYPE="Postgres"
-  PSQL_USER=${PSQL_USER:-postgres}
+  PSQL_USER=${PSQL_USERNAME:-postgres}
 
   # Build a JSON object with all details required for storage
   STORAGE_DETAILS=$(
     jq -n -c \
       --arg psqlhost "${PSQL_HOST}" \
       --arg psqlport "${PSQL_PORT:-5432}" \
-      --arg psqluser "${PSQL_USER}" \
+      --arg psqluser "${PSQL_USERNAME}" \
       --arg psqlpass "${PSQL_PASSWORD:-${PSQL_USER}}" \
       --arg psqldb "${PSQL_DATABASE:-${PSQL_USER}}" \
       '{host: $psqlhost, port: $psqlport, user: $psqluser, password: $psqlpass, database: $psqldb}'

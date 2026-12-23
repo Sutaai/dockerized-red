@@ -1,0 +1,45 @@
+name: Publish docs
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: 3.15
+
+      - name: Install dependencies
+        run: pip install .
+
+      - name: Build site
+        run: zensical build --clean 
+
+      - name: Upload artifacts
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Publish site
+        uses: actions/deploy-pages@v5
+        id: deployment
